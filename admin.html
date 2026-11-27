@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BESTDEALS4U Admin</title>
+<style>
+:root{--bg:#eef2f4;--card:#fff;--tx:#17212b;--mu:#5d6b78;--ac:#0b6e6e;--bd:#d9e0e5;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1417;--card:#162026;--tx:#e8eef2;--mu:#93a3af;--ac:#3fc1b8;--bd:#25343d}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd)}header a{color:var(--ac)}
+#tabs{display:flex;gap:6px;flex:1;overflow-x:auto}button,.b{font:inherit;cursor:pointer;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;text-decoration:none;display:inline-block}
+button.on,.b{background:var(--ac);color:#fff;border-color:var(--ac)}button.x{color:#d6336c}
+main{max-width:1200px;margin:0 auto;padding:16px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}.c h2{margin:0}.w{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd)}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+input,select{font:inherit;padding:5px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);width:100%;min-width:70px}input[name=emoji]{min-width:44px;width:52px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:140px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}.bars div{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:2px}
+.t{background:#f2a900;color:#222;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-weight:600}small{color:var(--mu)}:focus-visible{outline:3px solid #f2a900}
+</style></head><body>
+<header><b>🤝 BESTDEALS4U Admin</b><nav id="tabs"></nav><a href="/">Storefront</a></header><main id="m">Loading…</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=['Overview','Orders','Customers','Products','Affiliates','Activity','Security'],OS=['pending','paid','demo','shipped','delivered','cancelled','refunded'];
+let C={currency:'usd'},tab='Overview',note='',uid=0;
+const api=async(p,b,m)=>{const r=await fetch('/api/admin/'+p,{method:m||(b?'POST':'GET'),headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Request failed');return j};
+const m=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:C.currency}).format(n/100),dt=s=>s?String(s).slice(0,16):'—';
+const tbl=(h,r)=>`<div class="w"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')||'<tr><td colspan="9">Nothing here yet.</td></tr>'}</tbody></table></div>`;
+const inp=(n,v='',t='text')=>`<td><input name="${n}" type="${t}" value="${esc(v)}" ${t==='number'?'step="0.01" min="0"':''} aria-label="${n}"></td>`;
+const V={
+async Overview(){const s=await api('stats'),mx=Math.max(1,...s.days.map(d=>d.t));
+ return `<div class="g">${[['Revenue',m(s.revenue)],['Orders',s.orders],['Awaiting payment',s.pending],['Customers',s.customers],['New this week',s.newCustomers]].map(([a,b])=>`<div class="c"><small>${a}</small><h2>${b}</h2></div>`).join('')}</div><h3>Revenue, last 14 days</h3><div class="bars">${s.days.map(d=>`<div title="${d.d}: ${m(d.t)}" style="height:${d.t/mx*100}%"></div>`).join('')||'<small>No sales yet.</small>'}</div><h3>Top products</h3>${tbl(['Product','Units sold'],s.top.map(([n,q])=>`<tr><td>${esc(n)}</td><td>${q}</td></tr>`))}`},
+async Orders(){const o=await api('orders');return `<p><a class="b" href="/api/admin/orders.csv">Download CSV</a></p>`+tbl(['#','Date','Customer','Items','Total','Code','Status'],o.map(r=>`<tr><td>${r.id}</td><td>${dt(r.created)}</td><td>${esc(r.email)}</td><td>${JSON.parse(r.items).map(l=>esc(l.name)+' ×'+l.qty).join(', ')}</td><td>${m(r.total)}</td><td>${esc(r.code)}</td><td><select data-os="${r.id}" aria-label="Order status">${OS.map(s=>`<option ${s==r.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`))},
+async Customers(){const c=await api('customers');return tbl(['Customer','Joined','Orders','Spent','Last active','Data'],c.map(u=>`<tr data-u="${u.id}"><td>${esc(u.name)}<br><small>${esc(u.email)}${u.admin?' (admin)':''}</small></td><td>${dt(u.created)}</td><td>${u.orders}</td><td>${m(u.spent)}</td><td>${dt(u.last_active)}</td><td><button data-act>Activity</button> <button data-exp>Export</button> ${u.admin?'':'<button class="x" data-erase>Erase</button>'}</td></tr>`))},
+async Products(){const p=await api('products').catch(()=>fetch('/api/products').then(r=>r.json()));
+ const row=(p,id)=>`<tr data-p="${id}">${inp('emoji',p.emoji)}${inp('name',p.name)}${inp('cat',p.cat)}${inp('sub',p.sub)}${inp('price',p.price?p.price/100:'','number')}${inp('descr',p.descr)}<td><button data-save>${id==='new'?'Add':'Save'}</button> ${id==='new'?'':'<button class="x" data-del>Delete</button>'}</td></tr>`;
+ return `<p><small>Prices in ${C.currency.toUpperCase()}. Customers see changes immediately.</small></p>`+tbl(['Icon','Name','Category','Sub-category','Price','Description',''],[row({},'new'),...p.map(x=>row(x,x.id))])},
+async Affiliates(){const a=await api('affiliates');const row=(x,id)=>`<tr data-a="${id}">${inp('code',x.code)}${inp('name',x.name)}${inp('email',x.email||'')}<td>${x.referrals??'—'}</td><td><button data-asave>${id==='new'?'Add':'Save'}</button> ${id==='new'?'':'<button class="x" data-adel>Delete</button>'}</td></tr>`;
+ return tbl(['Code','Promoter','Private profile email','Referrals',''],[row({},'new'),...a.map(x=>row(x,x.code))])},
+async Activity(){const a=await api(uid?`customers/${uid}/activity`:'activity');return (uid?`<p><button data-all>Show all activity</button></p>`:'')+tbl(['Time','Customer','Event','Detail','IP'],a.map(r=>`<tr><td>${dt(r.created)}</td><td>${esc(r.email||'—')}</td><td>${esc(r.type)}</td><td>${esc(r.detail)}</td><td>${esc(r.ip)}</td></tr>`))},
+async Security(){return `<div class="c"><h3>In place</h3><ul><li>Passwords are hashed; admins and staff never see them.</li><li>Sessions use HttpOnly cookies; sign-in attempts are rate limited.</li><li>Card details never touch this server: Stripe handles them.</li><li>Prices are calculated on the server.</li><li>Every sign-in, failed sign-in, order and admin action is logged with time and IP (see Activity).</li><li>Customer export and erase are in Customers. Erase removes name, email and IPs but keeps order totals for accounting.</li></ul><h3>You still need to do</h3><ul><li>Serve the site over HTTPS and set a long random JWT_SECRET.</li><li>Back up the database file regularly.</li><li>Publish a privacy policy. If you serve UK or EU customers, check your data-protection registration duties.</li><li>Two-factor sign-in for admins is not built yet. Use a long unique admin password.</li></ul></div>`}};
+async function go(){$('#tabs').innerHTML=T.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t}</button>`).join('');
+ try{$('#m').innerHTML=(note?`<div class="t">${esc(note)}</div>`:'')+await V[tab]();note=''}catch(x){$('#m').innerHTML=`<p>${esc(x.message)}. Sign in as an admin on the <a href="/">storefront</a>, then reopen this page.</p>`}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,tr=b.closest('tr');
+ try{if(d.t){tab=d.t;uid=0}
+ else if('save'in d){const v={};tr.querySelectorAll('input').forEach(i=>v[i.name]=i.value);v.price=Math.round(v.price*100);tr.dataset.p==='new'?await api('products',v):await api('products/'+tr.dataset.p,v,'PUT');note='Product saved'}
+ else if('del'in d){if(!confirm('Delete this product?'))return;await api('products/'+tr.dataset.p,null,'DELETE');note='Product deleted'}
+ else if('asave'in d){const v={};tr.querySelectorAll('input').forEach(i=>v[i.name]=i.value);await api('affiliates',v);note='Affiliate saved'}
+ else if('adel'in d){if(!confirm('Delete this code?'))return;await api('affiliates/'+encodeURIComponent(tr.dataset.a),null,'DELETE');note='Code deleted'}
+ else if('act'in d){uid=tr.dataset.u;tab='Activity'}else if('all'in d)uid=0;
+ else if('exp'in d){window.open('/api/admin/customers/'+tr.dataset.u+'/export','_blank');return}
+ else if('erase'in d){if(!confirm('Permanently erase this customer’s personal data? This cannot be undone.'))return;await api('customers/'+tr.dataset.u+'/erase',{});note='Customer data erased'}
+ else return;go()}catch(x){alert(x.message)}});
+document.addEventListener('change',async e=>{const id=e.target.dataset.os;if(id)try{await api('orders/'+id,{status:e.target.value},'PATCH')}catch(x){alert(x.message)}});
+fetch('/api/config').then(r=>r.json()).then(c=>{C=c;go()});
+</script></body></html>

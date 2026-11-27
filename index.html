@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BESTDEALS4U | Online Marketplace</title><meta name="description" content="BESTDEALS4U online marketplace: electronics, fashion, home goods, gold and jewelry. New customers save 10% on a first order with an affiliate code."><meta property="og:title" content="BESTDEALS4U | Online Marketplace"><meta property="og:description" content="Shop electronics, fashion, home goods and jewelry. Save 10% on your first order with an affiliate code."><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><text y=%22.9em%22 font-size=%2290%22>🤝</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--tx:#17212b;--mu:#5d6b78;--ac:#0b6e6e;--ac2:#f2a900;--bd:#d9e0e5;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1417;--card:#162026;--tx:#e8eef2;--mu:#93a3af;--ac:#3fc1b8;--bd:#25343d}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;font-size:1.3rem;color:var(--tx);text-decoration:none}.logo b{color:var(--ac)}
+#q{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--bd);border-radius:24px;background:var(--bg);color:var(--tx);font:inherit}
+nav{display:flex;gap:6px;align-items:center}nav a{color:var(--tx);text-decoration:none;padding:6px 10px}
+button{font:inherit;cursor:pointer}.btn,nav button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+@media(prefers-color-scheme:dark){.btn,nav button{color:#06201e}}
+.btn:disabled{opacity:.4;cursor:not-allowed}:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:16px}h1,h2{margin:.2em 0 .5em;font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chip{white-space:nowrap;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:20px;padding:6px 14px}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.card p{margin:0;color:var(--mu);font-size:.9rem;flex:1}.em{font-size:3.2rem;text-align:center;background:var(--bg);border-radius:8px;padding:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+#drawer{position:fixed;right:0;top:0;bottom:0;width:min(380px,100%);background:var(--card);border-left:1px solid var(--bd);padding:16px;transform:translateX(100%);transition:transform .2s;z-index:9;overflow:auto}
+#drawer.open{transform:none}#drawer input,dialog input{padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;width:100%;margin:4px 0}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);width:min(360px,92%)}
+.toast{background:var(--ac2);color:#222;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-weight:600}
+small,.mu{color:var(--mu)}.err{color:#d6336c}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+#win{background:var(--tx);color:var(--bg);text-align:center;padding:8px 12px;font-size:.9rem}#win a{color:var(--ac2)}
+#cm{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#cm[hidden]{display:none}
+#lang{padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;max-width:120px}
+.skiptranslate iframe,.goog-te-banner-frame{display:none!important}body{top:0!important}
+#bot{position:fixed;right:16px;bottom:16px;z-index:15}#bt{width:52px;height:52px;border-radius:50%;border:0;background:var(--ac);font-size:1.4rem}
+#bw{display:none;position:absolute;right:0;bottom:62px;width:min(330px,calc(100vw - 32px));background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}#bw.on{display:block}
+#bm{height:230px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}.m{padding:7px 10px;border-radius:10px;max-width:88%;font-size:.9rem;word-break:break-word}.m.b{background:var(--bg)}.m.u{background:var(--ac);color:#fff;align-self:flex-end}
+#bf{display:flex;gap:6px;padding:8px}#bf input{flex:1;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}#bc{padding:0 8px;display:flex;gap:6px;flex-wrap:wrap}
+s{color:var(--mu);margin-right:4px}footer{text-align:center;padding:24px 12px 80px;color:var(--mu);font-size:.85rem}footer a{color:inherit}
+#drawer input[type=checkbox]{width:auto;margin:0 6px 0 0}.err a{color:inherit}
+</style></head><body><div id="win" aria-live="polite"></div><div id="gt" style="position:absolute;left:-9999px"></div>
+<div id="cm" hidden><span>We use Google Analytics and Ads cookies to measure sales and improve the store. Allow them?</span><button class="btn" id="cy">Accept</button><button class="chip" id="cn">Decline</button></div>
+<header><a class="logo" translate="no" href="#" aria-label="BESTDEALS4U home"><svg width="34" height="34" viewBox="0 0 1000 1000" aria-hidden="true" style="vertical-align:-9px;margin-right:6px"><rect width="1000" height="1000" rx="200" fill="#0b6e6e"/><g transform="translate(500 500) scale(1.2) translate(-505 -425)"><g transform="rotate(-12 500 400)"><path d="M270 235 H600 Q640 235 668 263 L785 380 Q815 410 785 440 L668 557 Q640 585 600 585 H270 Q230 585 230 545 V275 Q230 235 270 235 Z" fill="#f2a900"/><circle cx="300" cy="320" r="26" fill="#0b6e6e"/><text x="480" y="470" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="205" fill="#0b2a30">4U</text></g></g></svg>BESTDEALS<b>4U</b></a><input id="q" type="search" placeholder="Search products" aria-label="Search products">
+<nav><select id="lang" translate="no" aria-label="Language"></select><a href="#affiliates">Affiliates</a><a href="#contact">Contact</a><a id="rw" href="#rewards" hidden>My rewards</a><a id="prof" href="#profile" hidden>My promo code</a><a href="/admin" id="adm" hidden>Admin</a><button id="acct">Sign in</button><button id="cartBtn" aria-label="Open cart">🛒 <span id="cc">0</span></button></nav></header>
+<main id="main"></main>
+<footer>© 2026 BESTDEALS4U · Independent online store · <a href="#about">About</a> · <a href="#compliance">Compliance</a> · <a href="#contact">Contact</a></footer>
+<aside id="drawer" aria-label="Cart"><div class="row"><h2>Your cart</h2><button class="chip" data-close>Close</button></div><div id="dl"></div></aside>
+<dialog id="auth"><form id="af"><h2 id="at">Sign in</h2><input name="name" id="an" placeholder="Name" autocomplete="name" hidden><input name="email" type="email" placeholder="Email" required autocomplete="email"><input name="password" type="password" placeholder="Password (8+ characters)" required autocomplete="current-password"><input name="ref" id="ar" placeholder="Referral code (optional)" autocomplete="off" hidden><input name="setupCode" id="asc" placeholder="Admin setup code" autocomplete="off" hidden><p class="err" id="ae"></p>
+<div class="row"><button class="btn" id="ab">Sign in</button><button type="button" class="chip" id="as">Create account</button></div><button type="button" class="chip" data-close>Cancel</button></form></dialog>
+<div id="bot"><div id="bw"><div style="background:var(--ac);color:#fff;padding:10px 12px;font-weight:600">BESTDEALS4U help (FAQ assistant)</div><div id="bm"></div><div id="bc"></div>
+<form id="bf"><input id="bi" placeholder="Ask about codes, payments, affiliates" aria-label="Message"><button class="btn">Send</button></form></div><button id="bt" aria-label="Open help chat">💬</button></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(p,b,m)=>{const r=await fetch('/api/'+p,{method:m||(b?'POST':'GET'),headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Request failed');return j};
+let S={products:[],user:null,cfg:{currency:'usd',contact:{}},cart:[],cat:'All',sub:'',q:'',code:'',reg:false,note:''};
+try{S.cart=JSON.parse(localStorage.getItem('cart')||'[]')}catch{}
+const save=()=>{try{localStorage.setItem('cart',JSON.stringify(S.cart))}catch{}$('#cc').textContent=S.cart.reduce((a,i)=>a+i.qty,0)};
+const money=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:S.cfg.currency}).format(n/100);
+const toast=()=>S.note?`<div class="toast">${esc(S.note)}</div>`:'';
+function shop(){const cats={};S.products.forEach(p=>(cats[p.cat]??=new Set()).add(p.sub));
+ const list=S.products.filter(p=>(S.cat==='All'||p.cat===S.cat)&&(!S.sub||p.sub===S.sub)&&(p.name+p.descr).toLowerCase().includes(S.q));
+ $('#main').innerHTML=toast()+`<div class="chips">${['All',...Object.keys(cats)].map(c=>`<button class="chip ${S.cat===c&&!S.sub?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>`+
+ (S.cat!=='All'?`<div class="chips">${[...cats[S.cat]].map(s=>`<button class="chip ${S.sub===s?'on':''}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:'')+
+ `<div class="grid">${list.map(p=>`<article class="card"><div class="em">${p.emoji}</div><h3>${esc(p.name)}</h3><p>${esc(p.descr)}</p><div class="row"><span>${p.was>p.price?`<s>${money(p.was)}</s>`:''}<b>${money(p.price)}</b></span><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`).join('')||'<p>No products match your search.</p>'}</div>`}
+async function aff(){const a=await api('affiliates').catch(()=>[]);
+ $('#main').innerHTML=`<h1>Affiliates</h1><p>Promoters share a personal code. New customers get 10% off their first order when signed in, and the referral is counted for the promoter once the order completes.</p><h2>Referrals</h2><div class="grid">${a.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><b>${x.referrals} referral${x.referrals==1?'':'s'}</b></div>`).join('')}</div>`}
+function contact(){const c=S.cfg.contact||{},so=S.cfg.social||{},N={instagram:'Instagram',facebook:'Facebook',youtube:'YouTube',x:'X (Twitter)',tiktok:'TikTok',telegram:'Telegram'},m=e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`,ks=Object.keys(N).filter(k=>so[k]);
+ $('#main').innerHTML=`<h1>Contact BESTDEALS4U</h1><div class="card"><h2>Get in touch</h2><p>Sales and inquiries: ${m(c.inquiries)}</p>${c.support?`<p>Customer support: ${m(c.support)}</p>`:''}<p>Phone: <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></p><p><a class="btn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${esc(c.whatsappUrl)}">Chat on WhatsApp</a></p>${c.address?`<p>Address: ${esc(c.address)}</p>`:''}${c.mapsUrl?`<p><a href="${esc(c.mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a></p>`:''}${ks.length?`<h2>Follow us</h2>`+ks.map(k=>`<p><a href="${esc(so[k])}" target="_blank" rel="noopener">${N[k]}</a></p>`).join(''):''}</div>`}
+async function cart(){const q=await api('quote',{items:S.cart,code:S.code,usePoints:S.pts,useFree:S.free}).catch(()=>({lines:[],sub:0,disc:0,total:0,msg:'',ship:0,shipDisc:0,ptsVal:0}));const R=S.user?.rewards,cf=S.cfg.rewards||{};
+ $('#dl').innerHTML=(q.lines.map(l=>`<div class="row"><span>${esc(l.name)}<br><small>${money(l.price)}</small></span><span><button class="chip" data-q="${l.id}:-1" aria-label="Remove one">−</button> ${l.qty} <button class="chip" data-q="${l.id}:1" aria-label="Add one">+</button></span></div>`).join('')||'<p>Your cart is empty. Add something from the shop.</p>')+
+ `<div class="row"><input id="code" placeholder="Promo or promoter code" value="${esc(S.code)}" aria-label="Promo code"><button class="btn" data-apply>Apply</button></div><small>${esc(q.msg)}</small>`+
+ (R&&R.points>0?`<label class="row"><span><input type="checkbox" id="upts" ${S.pts?'checked':''}>Use points (${R.points} = ${money(R.points*cf.pointValue)})</span></label>`:'')+
+ (R&&R.freeDeliveries>0&&cf.shipping>0?`<label class="row"><span><input type="checkbox" id="ufree" ${S.free?'checked':''}>Use free delivery (${R.freeDeliveries} available)</span></label>`:'')+
+ `<p>Subtotal ${money(q.sub)}<br>${q.disc?`Discount (${esc(q.discLabel)}) −${money(q.disc)}<br>`:''}${q.ptsVal?`Points −${money(q.ptsVal)}<br>`:''}${cf.shipping>0?`Delivery ${q.shipDisc?'<s>'+money(q.ship)+'</s> free':money(q.ship)}<br>`:''}<b>Total ${money(q.total)}</b></p><button class="btn" data-checkout ${q.lines.length?'':'disabled'}>${S.user?'Checkout':'Sign in to check out'}</button><p class="err" id="ce"></p>`}
+function acct(){$('#rw').hidden=!S.user;$('#prof').hidden=!S.user?.affiliate;$('#adm').hidden=!S.user?.admin;$('#acct').textContent=S.user?`Sign out (${S.user.name||S.user.email.split('@')[0]})`:'Sign in'}
+function setReg(r){S.reg=r;$('#ar').hidden=!r;if(r)try{$('#ar').value=localStorage.getItem('ref')||''}catch{}$('#an').hidden=!r;$('#at').textContent=$('#ab').textContent=r?'Create account':'Sign in';$('#as').textContent=r?'I have an account':'Create account'}
+function route(){({'#affiliates':aff,'#contact':contact,'#about':about,'#compliance':compliance,'#profile':prof,'#rewards':rewardsPage}[location.hash]||shop)()}
+const openCart=()=>{$('#drawer').classList.add('open');cart()};
+document.addEventListener('click',async e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+ if('cat'in d){S.cat=d.cat;S.sub='';shop()}else if('sub'in d){S.sub=S.sub===d.sub?'':d.sub;shop()}
+ else if('add'in d){const i=S.cart.find(x=>x.id==d.add);i?i.qty=Math.min(i.qty+1,20):S.cart.push({id:+d.add,qty:1});save();const pp=S.products.find(x=>x.id==d.add);track('add_to_cart',{currency:S.cfg.currency.toUpperCase(),value:pp.price/100,items:[item(pp,1)]});openCart()}
+ else if('q'in d){const[id,n]=d.q.split(':');const i=S.cart.find(x=>x.id==id);i.qty+=+n;S.cart=S.cart.filter(x=>x.qty>0);save();cart()}
+ else if('copy'in d){try{await navigator.clipboard.writeText(S.user.affiliate.code);e.target.textContent='Copied'}catch{}}else if('copyref'in d){try{await navigator.clipboard.writeText(d.copyref);e.target.textContent='Copied'}catch{}}else if('shareref'in d){try{navigator.share?await navigator.share({title:'BESTDEALS4U',text:'Get 10% off your first order',url:d.shareref}):await navigator.clipboard.writeText(d.shareref)}catch{}}else if('resend'in d){api('resend',{}).then(()=>{e.target.textContent='Sent'}).catch(x=>{e.target.textContent=x.message})}else if('apply'in d){S.code=$('#code').value;cart()}
+ else if('close'in d){$('#drawer').classList.remove('open');$('#auth').close()}
+ else if('checkout'in d){if(!S.user){$('#auth').showModal();return}track('begin_checkout',{currency:S.cfg.currency.toUpperCase(),items:S.cart.map(c=>item(S.products.find(p=>p.id==c.id),c.qty))});
+  try{S.code=$('#code').value;const r=await api('checkout',{items:S.cart,code:S.code,usePoints:S.pts,useFree:S.free});location.href=r.url}catch(x){$('#ce').textContent=x.message}}});
+$('#cartBtn').onclick=openCart;$('#as').onclick=()=>setReg(!S.reg);
+$('#acct').onclick=async()=>{if(S.user){await api('logout',{});S.user=null;acct();if($('#drawer').classList.contains('open'))cart()}else{setReg(false);$('#auth').showModal()}};
+$('#af').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ try{await api(S.reg?'register':'login',f);if(S.reg){track('sign_up',{method:'email'});try{localStorage.removeItem('ref')}catch{}}S.user=(await api('me')).user;acct();$('#auth').close();cart()}catch(x){$('#ae').textContent=x.message;if(/setup code/i.test(x.message))$('#asc').hidden=false}};
+$('#q').oninput=e=>{S.q=e.target.value.toLowerCase();location.hash='';shop()};
+addEventListener('hashchange',route);
+(async()=>{[S.products,S.cfg,S.user]=await Promise.all([api('products'),api('config'),api('me').then(r=>r.user)]);
+ const p=new URLSearchParams(location.search);
+ if(p.get('paid')){try{const r=await api('confirm?id='+encodeURIComponent(p.get('paid')));
+   if(r.status==='paid'||r.status==='demo'){S.pp=r;S.cart=[];S.note=r.status==='demo'?'Order received (demo mode, no payment taken). Thank you!':'Payment received. Thank you for your order!'}
+   else S.note='Your payment is still processing. Check back shortly.'}catch(x){S.note=x.message}history.replaceState(null,'','/')}
+ else if(p.get('cancelled')){S.note='Checkout cancelled. Your cart is saved.';history.replaceState(null,'','/')}
+ save();acct();route();boot()})();
+
+const item=(p,q)=>({item_id:String(p.id),item_name:p.name,item_category:p.cat,price:p.price/100,quantity:q});
+const track=(n,p)=>{try{S.tagsOn&&gtag('event',n,p)}catch{}};
+function loadTags(){const t=S.cfg.tags||{},id=t.ga4||t.ads;if(!id||S.tagsOn)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());t.ga4&&gtag('config',t.ga4);t.ads&&gtag('config',t.ads);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);S.tagsOn=true}
+function purchased(r){const t=S.cfg.tags||{};if(!S.tagsOn||r.status!=='paid')return;const k='p'+r.id;try{if(localStorage.getItem(k))return;localStorage.setItem(k,1)}catch{}
+ const v=r.total/100,cur=S.cfg.currency.toUpperCase();track('purchase',{transaction_id:String(r.id),value:v,currency:cur,items:r.items.map(l=>({item_id:String(l.id),item_name:l.name,price:l.price/100,quantity:l.qty}))});
+ if(t.ads&&t.adsLabel)track('conversion',{send_to:t.ads+'/'+t.adsLabel,value:v,currency:cur,transaction_id:String(r.id)})}
+async function banner(){const a=(await api('affiliates').catch(()=>[])).filter(x=>x.referrals>0).slice(0,3);
+ $('#win').innerHTML=a.length?`<b>🏆 Top promoters</b> `+a.map((x,i)=>`${['🥇','🥈','🥉'][i]} ${esc(x.name)} · ${x.referrals} referral${x.referrals==1?'':'s'}`).join(' &nbsp;|&nbsp; ')+` &nbsp;·&nbsp; <a href="#affiliates">Join the program</a>`:`🎁 New customers save 10% on their first order with an affiliate code · <a href="#affiliates">Become a promoter</a>`}
+function ld(){const c=S.cfg.contact||{},sa=Object.values(S.cfg.social||{}).filter(Boolean);const j={'@context':'https://schema.org','@type':'OnlineStore',name:'BESTDEALS4U',url:location.origin,logo:location.origin+'/favicon.svg',email:c.inquiries,telephone:c.phone,...(sa.length&&{sameAs:sa}),contactPoint:[{'@type':'ContactPoint',contactType:'sales',email:c.inquiries,telephone:c.phone},...(c.support?[{'@type':'ContactPoint',contactType:'customer support',email:c.support}]:[])]};
+ const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(j);document.head.appendChild(s)}
+const LANGS={en:'English',es:'Español',fr:'Français',de:'Deutsch',pt:'Português',ar:'العربية',hi:'हिन्दी','zh-CN':'中文',it:'Italiano',ru:'Русский',ko:'한국어',ja:'日本語',tr:'Türkçe',nl:'Nederlands',ur:'اردو'};
+function gtInit(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gt')}
+function setLang(l){const x='; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';if(l==='en'){document.cookie='googtrans='+x;document.cookie='googtrans='+x+'; domain='+location.hostname}else document.cookie='googtrans=/en/'+l+'; path=/';location.reload()}
+function boot(){const rp=new URLSearchParams(location.search);if(rp.get('ref')){try{localStorage.setItem('ref',rp.get('ref').toUpperCase())}catch{}S.note='You were invited! Create an account to get 10% off your first order.';history.replaceState(null,'','/');route()}if(rp.get('verified')){S.note=rp.get('verified')==='1'?'Email verified. Thank you!':'That verification link is invalid or expired.';history.replaceState(null,'','/');route()}banner();ld();bot();document.addEventListener('change',e=>{if(e.target.id==='upts'){S.pts=e.target.checked;cart()}if(e.target.id==='ufree'){S.free=e.target.checked;cart()}});let cons;try{cons=localStorage.getItem('consent')}catch{}const t=S.cfg.tags||{};
+ if(cons==='yes')loadTags();else if(!cons&&(t.ga4||t.ads))$('#cm').hidden=false;
+ $('#cy').onclick=()=>{try{localStorage.setItem('consent','yes')}catch{}$('#cm').hidden=true;loadTags()};
+ $('#cn').onclick=()=>{try{localStorage.setItem('consent','no')}catch{}$('#cm').hidden=true};
+ const cur=(document.cookie.match(/googtrans=\/en\/([\w-]+)/)||[])[1]||'en';
+ $('#lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===cur?'selected':''}>${v}</option>`).join('');$('#lang').onchange=e=>setLang(e.target.value);
+ if(cur!=='en'){const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.head.appendChild(s)}
+ if(S.pp)purchased(S.pp)}
+
+function about(){$('#main').innerHTML=`<h1>About BESTDEALS4U</h1><div class="card"><p>BESTDEALS4U is an independent online store for electronics, fashion, home and everyday goods, and gold and jewelry. An affiliate program gives new customers 10% off their first order.</p></div>`}
+function compliance(){const c=[['Payments','Card details are entered on Stripe’s secure checkout. We never see or store card numbers.'],['Privacy','We keep only what we need to run your account and orders. You can ask us to export or erase your personal data using the details on the Contact page.'],['Security','Passwords are stored hashed, sign-in attempts are rate limited, and account activity is logged.'],['Affiliates','Promoters must disclose their relationship and may not make misleading claims.'],['Independence','BESTDEALS4U is an independent store and is not affiliated with other retailers.']];
+ $('#main').innerHTML=`<h1>Compliance and security</h1><div class="grid">${c.map(([t,x])=>`<div class="card"><h3>${t}</h3><p>${esc(x)}</p></div>`).join('')}</div>`}
+function prof(){const a=S.user?.affiliate;$('#main').innerHTML=a?`<h1>${esc(a.name)}</h1><div class="card"><p class="mu">Your private promo code. Share it in your advertising.</p><h2>${esc(a.code)}</h2><button class="btn" data-copy>Copy code</button><p>Referrals so far: <b>${a.referrals}</b></p><p class="mu">New customers who sign in and use this code get 10% off their first order. Each completed first order counts as one referral.</p></div>`:`<h1>Promoter profile</h1><p>Sign in with your registered promoter email to see your code.</p>`}
+const KB=()=>{const c=S.cfg.contact||{},m=n=>money(n);return[
+[/referral|tier|vip|premium|points|wallet|free delivery|my rewards/,`Referral rewards: share your link from My rewards. 3 referrals = Regular User (30% off orders) and a free delivery credit, 5 = VIP User (40%), 10 = Premium User (50%). Each referral earns 1 point worth ${m((S.cfg.rewards||{}).pointValue)}. New customers get 10% off their first order. One discount per order: the highest applies.`],
+[/affiliate|promoter|commission|reward|point|partner|refer|invite/,'Promoters have a personal code in their private profile (sign in with your registered email). A new customer who signs in and uses it on a first order gets 10% off, and the referral is counted for the promoter. For reward terms, contact us.'],
+[/code|promo|coupon|discount|deal|offer|friday|bundle/,`Codes: FRIDAY20 (20% off), WELCOME10 (10% off a first order), BUNDLE15 (15% off 2+ items), SAVE5 (${m(500)} off orders over ${m(3000)}). One code per order. Promoter codes give new customers 10% off their first order.`],
+[/pay|checkout|card|paypal|bank/,'Checkout runs on Stripe’s secure page. The payment methods shown depend on your country and currency.'],
+[/sign|account|login|log in|password|register/,'Use Sign in at the top to create an account or sign in.'],
+[/product|catalog|shop|buy|categor/,'We sell Electronics, Fashion, Home and Everyday Goods, and Gold and Jewelry. Use the filter chips to browse by category and sub-category.'],
+[/refund|return|ship|deliver|track/,`For returns, shipping and delivery questions, email ${c.inquiries} with your order number.`],
+[/secure|safe|privacy|data/,'Card details go to Stripe and are never stored here. See the Compliance page for more.'],
+[/human|agent|person|contact|support|help|whatsapp/,`Email ${c.support||c.inquiries}, or message us on WhatsApp: ${c.whatsappUrl}`]]};
+function say(t,c){const m=document.createElement('div');m.className='m '+c;m.textContent=t;$('#bm').appendChild(m);$('#bm').scrollTop=1e9}
+function ask(q){say(q,'u');const k=KB().find(x=>x[0].test(q.toLowerCase()));setTimeout(()=>say(k?k[1]:'I can help with codes, affiliates, checkout and accounts. For anything else, please contact us.','b'),250)}
+function bot(){$('#bt').onclick=()=>$('#bw').classList.toggle('on');$('#bf').onsubmit=e=>{e.preventDefault();const v=$('#bi').value.trim();if(v){ask(v);$('#bi').value=''}};
+ $('#bc').innerHTML=['Promo codes','Affiliate program','Payment methods'].map(x=>`<button class="chip" data-ask="${x}">${x}</button>`).join('');$('#bc').onclick=e=>{if(e.target.dataset.ask)ask(e.target.dataset.ask)};
+ say('Hi, I answer common questions about codes, affiliates, checkout and accounts. For anything else, use the Contact page.','b')}
+
+function rewardsPage(){const R=S.user?.rewards,cf=S.cfg.rewards||{};if(!R){$('#main').innerHTML='<h1>My rewards</h1><p>Sign in to see your referral link and rewards.</p>';return}
+ const link=location.origin+'/?ref='+R.refCode,pv=money(cf.pointValue);
+ $('#main').innerHTML=`<h1>My rewards</h1><div class="grid"><div class="card"><h3>Tier</h3><b>${R.tier?esc(R.tier)+' · '+R.tierPct+'% off every order':'No tier yet'}</b><p>${R.next?`${R.next.needs} more referral${R.next.needs==1?'':'s'} to reach ${esc(R.next.name)} (${R.next.pct}% off)`:'You have reached the top tier.'}</p></div>
+ <div class="card"><h3>Points</h3><b>${R.points} = ${money(R.points*cf.pointValue)}</b><p>1 successful referral = 1 point = ${pv}. Use points at checkout.</p></div>
+ <div class="card"><h3>Free delivery</h3><b>${R.freeDeliveries} credit${R.freeDeliveries==1?'':'s'}</b><p>${R.nextExpiry?'Next one expires '+new Date(R.nextExpiry).toLocaleDateString()+'. ':''}${R.toNextDelivery} more referral${R.toNextDelivery==1?'':'s'} for the next credit.</p></div>
+ <div class="card"><h3>Referrals</h3><b>${R.referrals}</b><p>Friends who signed up and verified.</p></div></div>
+ <div class="card" style="margin-top:14px"><h3>Your referral link</h3><p style="word-break:break-all">${esc(link)}</p><div class="row"><button class="btn" data-copyref="${esc(link)}">Copy link</button><button class="chip" data-shareref="${esc(link)}">Share</button></div><p class="mu">Your code: <b>${esc(R.refCode)}</b>. A referral counts once your friend signs up and verifies their account.</p>
+ ${R.verified?'':`<p class="err">Your account is not verified yet. ${R.mailOn?'<button class="chip" data-resend>Resend verification email</button>':'It verifies automatically after your first paid order.'}</p>`}</div>
+ <div class="card" style="margin-top:14px"><h3>Program rules</h3><ul>${(cf.tiers||[]).map(t=>`<li>${t.refs} referrals: ${esc(t.name)}, ${t.pct}% off every order. You keep the highest tier you reach.</li>`).join('')}<li>New customers get ${cf.signupPct}% off their first order.</li><li>One discount per order: the highest one applies, and the welcome offer and tier discount are never combined.</li><li>Points are applied after the discount, in whole points.</li><li>Every 3 referrals = 1 free delivery credit, valid ${cf.freeDays} days.${cf.combine?'':' Points and free delivery cannot be used on the same order.'}</li><li>Delivery fee: ${cf.shipping>0?money(cf.shipping):'currently free for everyone'}.</li><li>You cannot refer yourself.</li></ul></div>`}
+</script></body></html>
